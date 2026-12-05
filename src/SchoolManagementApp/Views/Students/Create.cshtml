@@ -1,0 +1,9 @@
+@model SchoolManagementApp.Models.Student
+@{ ViewData["Title"] = "Create Student"; }
+<h2>Create Student</h2><hr />
+<form asp-action="Create" class="col-md-5">
+    <div class="mb-3"><label asp-for="FirstName" class="form-label"></label><input asp-for="FirstName" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="LastName" class="form-label"></label><input asp-for="LastName" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="EnrollmentDate" class="form-label"></label><input asp-for="EnrollmentDate" type="date" class="form-control" /></div>
+    <button type="submit" class="btn btn-primary">Create</button> <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

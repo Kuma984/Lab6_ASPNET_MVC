@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition">
+  <DataSources>
+    <DataSource Name="SchoolDBDataSet">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="StudentDataSet">
+      <Fields>
+        <Field Name="StudentID"><DataField>StudentID</DataField></Field>
+        <Field Name="FirstName"><DataField>FirstName</DataField></Field>
+        <Field Name="LastName"><DataField>LastName</DataField></Field>
+        <Field Name="Grade"><DataField>Grade</DataField></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <Body>
+    <ReportItems>
+      <Table Name="StudentTable">
+        <DataSetName>StudentDataSet</DataSetName>
+        <Details>
+          <TableRows>
+            <TableRow>
+              <TableCells>
+                <TableCell><ReportItems><Textbox Name="StudentID"><Value>=Fields!StudentID.Value</Value></Textbox></ReportItems></TableCell>
+                <TableCell><ReportItems><Textbox Name="FirstName"><Value>=Fields!FirstName.Value</Value></Textbox></ReportItems></TableCell>
+                <TableCell><ReportItems><Textbox Name="LastName"><Value>=Fields!LastName.Value</Value></Textbox></ReportItems></TableCell>
+                <TableCell><ReportItems><Textbox Name="Grade"><Value>=Fields!Grade.Value</Value></Textbox></ReportItems></TableCell>
+              </TableCells>
+            </TableRow>
+          </TableRows>
+        </Details>
+      </Table>
+    </ReportItems>
+  </Body>
+</Report>

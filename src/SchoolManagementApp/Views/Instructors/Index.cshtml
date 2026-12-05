@@ -1,0 +1,20 @@
+@model IEnumerable<SchoolManagementApp.Models.Instructor>
+@{ ViewData["Title"] = "Instructors"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Instructors</h2>
+    <a asp-action="Create" class="btn btn-primary">+ New Instructor</a>
+</div>
+<table class="table table-striped table-bordered">
+    <thead class="table-dark"><tr><th>ID</th><th>First Name</th><th>Last Name</th><th>Hire Date</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model) {
+        <tr>
+            <td>@item.InstructorID</td><td>@item.FirstName</td><td>@item.LastName</td><td>@item.HireDate.ToString("yyyy-MM-dd")</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.InstructorID" class="btn btn-sm btn-warning">Edit</a>
+                <a asp-action="Delete" asp-route-id="@item.InstructorID" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

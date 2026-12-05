@@ -1,0 +1,9 @@
+@model SchoolManagementApp.Models.Department
+@{ ViewData["Title"] = "Create Department"; }
+<h2>Create Department</h2><hr />
+<form asp-action="Create" class="col-md-5">
+    <div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Budget" class="form-label"></label><input asp-for="Budget" class="form-control" /><span asp-validation-for="Budget" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="StartDate" class="form-label"></label><input asp-for="StartDate" type="date" class="form-control" /></div>
+    <button type="submit" class="btn btn-primary">Create</button> <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

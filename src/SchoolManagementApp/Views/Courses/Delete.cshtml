@@ -1,0 +1,8 @@
+@model SchoolManagementApp.Models.Course
+@{ ViewData["Title"] = "Delete Course"; }
+<h2>Delete Course</h2>
+<p class="text-danger">Delete course <strong>@Model.Title</strong>?</p>
+<form asp-action="Delete">
+    <input type="hidden" asp-for="CourseID" />
+    <button type="submit" class="btn btn-danger">Delete</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

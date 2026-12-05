@@ -1,0 +1,50 @@
+@model SchoolManagementApp.Models.CourseViewModel
+@{
+    ViewData["Title"] = "Report Print Preview";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2>Student Report Preview</h2>
+        <p class="text-muted mb-0">Course: <strong>@Model.SelectedCourseTitle</strong></p>
+    </div>
+    <div>
+        <form asp-action="Generate" method="post" class="d-inline">
+            <input type="hidden" name="selectedCourseID" value="@Model.SelectedCourseID" />
+            <button type="submit" name="action" value="export" class="btn btn-success">Export to PDF</button>
+        </form>
+        <button onclick="window.print()" class="btn btn-outline-primary">Print</button>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+    </div>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Student ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Grade</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Rows.Count == 0)
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted">No students enrolled in this course.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var row in Model.Rows)
+            {
+                <tr>
+                    <td>@row.StudentID</td>
+                    <td>@row.FirstName</td>
+                    <td>@row.LastName</td>
+                    <td>@(row.Grade?.ToString("0.00") ?? "N/A")</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

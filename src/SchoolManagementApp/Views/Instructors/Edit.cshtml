@@ -1,0 +1,10 @@
+@model SchoolManagementApp.Models.Instructor
+@{ ViewData["Title"] = "Edit Instructor"; }
+<h2>Edit Instructor</h2><hr />
+<form asp-action="Edit" class="col-md-5">
+    <input type="hidden" asp-for="InstructorID" />
+    <div class="mb-3"><label asp-for="FirstName" class="form-label"></label><input asp-for="FirstName" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="LastName" class="form-label"></label><input asp-for="LastName" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="HireDate" class="form-label"></label><input asp-for="HireDate" type="date" class="form-control" /></div>
+    <button type="submit" class="btn btn-primary">Save</button> <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

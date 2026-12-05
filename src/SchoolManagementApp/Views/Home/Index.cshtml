@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>School Management System Dashboard</h2>
+<p class="text-muted">Manage departments, instructors, courses, students, enrollments, and generate PDF reports.</p>
+
+<div class="row g-3 mt-2">
+    <div class="col-md-4">
+        <div class="card border-primary">
+            <div class="card-body">
+                <h5 class="card-title">Departments</h5>
+                <p class="display-6">@ViewBag.DepartmentsCount</p>
+                <a asp-controller="Departments" asp-action="Index" class="btn btn-sm btn-outline-primary">Manage Departments</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-success">
+            <div class="card-body">
+                <h5 class="card-title">Instructors</h5>
+                <p class="display-6">@ViewBag.InstructorsCount</p>
+                <a asp-controller="Instructors" asp-action="Index" class="btn btn-sm btn-outline-success">Manage Instructors</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-info">
+            <div class="card-body">
+                <h5 class="card-title">Courses</h5>
+                <p class="display-6">@ViewBag.CoursesCount</p>
+                <a asp-controller="Courses" asp-action="Index" class="btn btn-sm btn-outline-info">Manage Courses</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-warning">
+            <div class="card-body">
+                <h5 class="card-title">Students</h5>
+                <p class="display-6">@ViewBag.StudentsCount</p>
+                <a asp-controller="Students" asp-action="Index" class="btn btn-sm btn-outline-warning">Manage Students</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-secondary">
+            <div class="card-body">
+                <h5 class="card-title">Enrollments</h5>
+                <p class="display-6">@ViewBag.EnrollmentsCount</p>
+                <a asp-controller="Enrollments" asp-action="Index" class="btn btn-sm btn-outline-secondary">Manage Enrollments</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-dark">
+            <div class="card-body">
+                <h5 class="card-title">Student Report</h5>
+                <p class="text-muted">Filter by course, print preview, or export to PDF.</p>
+                <a asp-controller="Report" asp-action="Index" class="btn btn-sm btn-dark">Open Report Tool</a>
+            </div>
+        </div>
+    </div>
+</div>
